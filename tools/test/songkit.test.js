@@ -66,6 +66,10 @@ const table = `| 順 | 弦・フレット | 音 | 弾き方 |
 | 6 | 1弦3F（弾く）＋ 1弦5F（同時にハンマリング） | ソ＋ラ | 弾く：m |`;
 eq('表', S(table), '1-5 4-0 1-3+2-0 1-5h 2-0+1-3 2-0+1-3 1-3 1-5h');
 eq('表の同じ弦2つは短く分ける', P(table).steps.slice(-2).map(s => s.l), [0.25, 0.25]);
+const rows = table.split('\n').filter((_, i) => i !== 1).map(l => l.replace(/^\| | \|$/g, '').split(' | '));
+eq('表（タブ区切りで貼られた時）', S(rows.map(r => r.join('\t')).join('\n')), S(table));
+eq('表（1マスずつ改行で貼られた時）', S(rows.map(r => r.join('\n')).join('\n')), S(table));
+eq('表の貼り付けで余計な知らせが出ない', [P(rows.map(r => r.join('\t')).join('\n')).warn, P(rows.map(r => r.join('\n')).join('\n')).warn], [[], []]);
 eq('表の種類', P(table).kind, 'table');
 /* --- 文字のTAB譜 --- */
 const asc = `e|--5-----3--|

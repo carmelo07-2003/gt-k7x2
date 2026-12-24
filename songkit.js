@@ -166,16 +166,23 @@
     }
     const steps = [];
     let kind = 'words';
+    const cellMode = /弦・フレット|弾き方/.test(raw); // Claudeの表を貼ったもの（1マスずつ改行されて貼られることもある）
+    const TECH_OF = h => /ハンマ|プリング|弾かない/.test(h) ? 'h' : /スライド/.test(h) ? 's' : /ハーモニクス/.test(h) ? 'o' : '';
     for (const line of lines) {
       if (!line.trim() || /【譜面】/.test(line)) continue;
       let src = line, hint = '';
-      if ((line.match(/[|｜]/g) || []).length >= 2) { // 表の1行
-        const cells = normalize(line).split('|').map(c => c.trim());
+      const tabs = (line.match(/\t/g) || []).length >= 2;
+      if (tabs || (line.match(/[|｜]/g) || []).length >= 2) { // 表の1行（「|」区切りか、タブ区切り）
+        const cells = line.split(tabs ? '\t' : /[|｜]/).map(c => normalize(c).trim());
         const j = cells.findIndex(c => /[1-6]弦\s*(?:の)?\s*(?:開放|\d)|\d{1,2}\s*(?:フレット|F)\s*(?:の)?\s*[1-6]弦|^(?:ドン|パン|ちゃっ)/.test(c));
         if (j < 0) continue;
         src = cells[j]; hint = cells.slice(j + 1).join(' '); kind = 'table';
       }
       let s = normalize(src).replace(/^\s*\d+\s*小節目?\s*[:：]?/, '').replace(/^\s*\d{1,3}\s*[.)、:]\s*/, '');
+      if (cellMode && kind !== 'table' && !/[1-6]弦\s*(?:の)?\s*(?:開放|\d)|^\s*(?:ドン|パン|ちゃっ)/.test(s)) { // 「弾き方」のマス：1つ前の音の弾き方として読む
+        const q = steps[steps.length - 1], t = TECH_OF(s); if (t && q && q.n.length === 1 && !q.n[0][2]) q.n[0][2] = t;
+        continue;
+      }
       const pf = s.search(/\d{1,2}\s*(?:フレット|[Ff](?![a-z]))/), ps = s.search(/[1-6]弦/);
       const ff = pf >= 0 && (ps < 0 || pf < ps) && /\d{1,2}\s*(?:フレット|[Ff])\s*(?:の|で|を)?\s*[1-6]弦/.test(s);
       const segs = kind === 'table' && src !== line ? [s] : s.split(/[、,。;\n\/→]|・(?=\s*(?:[1-6]弦|\d{1,2}フレット|ドン|パン|ちゃっ))/);
@@ -184,7 +191,7 @@
         if (!seg.trim()) continue;
         const r = readSegment(seg, ff, warn, carry); carry = r.carry;
         if (r.steps.length && hint) {
-          const n = r.steps[r.steps.length - 1].n, t = /ハンマ|プリング|弾かない/.test(hint) ? 'h' : /スライド/.test(hint) ? 's' : /ハーモニクス/.test(hint) ? 'o' : '';
+          const n = r.steps[r.steps.length - 1].n, t = TECH_OF(hint);
           if (t && n.length === 1 && !n[0][2]) n[0][2] = t;
         }
         const dup = x => { const c = clone(x); if (x.short) c.short = true; return c; };
