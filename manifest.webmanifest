@@ -1,0 +1,23 @@
+{
+  "name": "ギター相棒",
+  "short_name": "ギター相棒",
+  "description": "指板・コード・メトロノーム・チューナー・耳コピ・曲練習",
+  "lang": "ja",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#17110d",
+  "theme_color": "#17110d",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "曲練習", "url": "./#song", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "チューナー", "url": "./#tuner", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "メトロノーム", "url": "./#metro", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "耳コピ", "url": "./#ear", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
