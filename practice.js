@@ -345,7 +345,8 @@
       const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; s.onerror = () => { clearTimeout(to); fail(); }; document.head.appendChild(s);
     }));
   }
-  const YTERR = { 2: '動画の番号が正しくありません。', 5: 'このブラウザでは再生できませんでした。', 100: 'この動画は見つかりません（消されたか、非公開です）。', 101: 'この動画は、ほかのページでの再生が許可されていません。', 150: 'この動画は、ほかのページでの再生が許可されていません。' };
+  const YTNO = 'ここでは再生できませんでした（動画の設定か、見ている場所・ブラウザの制限です）。';
+  const YTERR = { 2: '動画の番号が正しくありません。', 5: 'このブラウザでは再生できませんでした。', 100: 'この動画は見つかりません（消されたか、非公開です）。', 101: YTNO, 150: YTNO, 153: YTNO };
   async function openVid() {
     const v = vid(); if (!v || O.mode !== 'video' || $('#tab-song').hidden) return;
     if (VD.p && VD.id === v.yt) return; VD.err = ''; renderVideo();
